@@ -1,8 +1,12 @@
 cmake_minimum_required(VERSION 3.10)
-project(HUD)
+project(yesman LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(OpenCV REQUIRED)
 
-add_executable(HUD starkvision1.cpp)
+add_executable(yesman src/main.cpp)
 
-target_link_libraries(HUD ${OpenCV_LIBS})
+target_include_directories(yesman PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(yesman PRIVATE ${OpenCV_LIBS})
